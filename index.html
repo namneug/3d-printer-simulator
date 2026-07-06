@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="เกมสถานการณ์จำลอง 3 มิติ: ประกอบ ใช้งาน และซ่อมเครื่องพิมพ์ 3 มิติ Ender 3 V3 KE สำหรับนักเรียน ม.1 พร้อมพี่เลี้ยง GenAI"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>"
+    />
+    <title>จำลองประกอบเครื่องพิมพ์ 3 มิติ | 3D Printer Builder Simulator</title>
+    <script type="module" crossorigin src="./assets/index-BA1QfvVA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfZ40bT0.css">
+  </head>
+  <body>
+    <!-- ฉาก 3 มิติ -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ม่านเริ่มเกม (pointer lock) -->
+    <div id="start-overlay" role="dialog" aria-labelledby="start-title">
+      <div class="start-card">
+        <h1 id="start-title" data-i18n="game.title"></h1>
+        <p data-i18n="game.subtitle"></p>
+        <div class="participant-row">
+          <label for="participant-code" data-i18n="start.participantLabel"></label>
+          <input id="participant-code" type="text" value="ANON-001" autocomplete="off" />
+        </div>
+        <button id="start-button" class="btn-primary" data-i18n="start.button"></button>
+        <p class="controls-help" data-i18n="start.controlsHelp"></p>
+      </div>
+    </div>
+
+    <!-- HUD ซ้อนบนฉาก -->
+    <div id="hud" hidden>
+      <div id="hud-top">
+        <div id="objective-box">
+          <span class="objective-label" data-i18n="hud.objectiveLabel"></span>
+          <span id="objective-text"></span>
+        </div>
+        <div id="progress-box">
+          <span data-i18n="hud.progressLabel"></span>
+          <div id="progress-bar"><div id="progress-fill"></div></div>
+          <span id="progress-text">0/6</span>
+        </div>
+      </div>
+
+      <div id="crosshair" aria-hidden="true">+</div>
+      <div id="interact-tooltip" hidden></div>
+
+      <div id="hud-bottom">
+        <button id="hint-button" class="btn-primary" data-i18n="hud.hintButton"></button>
+        <button id="explore-button" class="btn-secondary" data-i18n="hud.exploreButton"></button>
+        <button id="repair-button" class="btn-secondary" data-i18n="hud.repairButton" hidden></button>
+        <button id="export-json-button" class="btn-secondary" data-i18n="hud.exportJson"></button>
+        <button id="export-csv-button" class="btn-secondary" data-i18n="hud.exportCsv"></button>
+        <button id="dashboard-button" class="btn-secondary" data-i18n="hud.dashboardButton"></button>
+      </div>
+
+      <!-- กล่องแชตพี่เลี้ยง -->
+      <div id="mentor-panel">
+        <div id="mentor-header">
+          <span data-i18n="mentor.title"></span>
+          <span id="mentor-status" class="status-offline" data-i18n="mentor.statusOffline"></span>
+        </div>
+        <div id="mentor-messages" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
